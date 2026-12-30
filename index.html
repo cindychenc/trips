@@ -651,7 +651,7 @@
   var KEY_URL='tripFeedUrl', KEY_DATA='tripFeedData', KEY_SYNC='tripFeedSyncedAt', KEY_CODE='tripFeedCode';
   // Sheet web apps a setup code can point to. '' is the default; a prefix (e.g. 'SA') picks another sheet.
   // The URL alone shows nothing: the feed also needs the code.
-  var FEEDS={'':'https://script.google.com/macros/s/AKfycbyD6vts40jdDYfNI0EvaIWbcNeEVb-wKSPbzp3fqIXcnecohvXf84i92cV4YmUpNA3ZoQ/exec'};
+  var FEEDS={'':'https://script.google.com/macros/s/AKfycbwWYfJ9H1sf_Q3awUV77UBh76yLIqv4FovMUqQvaddIanYPfkHlxRW1QTx1cRjUqeOcog/exec'};
   var CODE_LEN=6;
   function parseCode(raw){
     var c=String(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -2345,6 +2345,9 @@
   // trips.boringcase.com/#K7P-4QX sets up this device. The code stays in the address (#K7P-4QX), so a home-screen
   // shortcut made from this page carries it: if the phone or browser clears the app's storage, opening the shortcut
   // sets the device up again instead of falling back to the demo trip.
+  // A phone set up with a code keeps the sheet's web-app address; if that address changes here, move it over
+  // (same code, saved trip kept) so it doesn't sync from an old deployment.
+  (function(){ var c=store.get(KEY_CODE), p=c&&parseCode(c); if(p && store.get(KEY_URL)!==p.url) store.set(KEY_URL,p.url); })();
   (function(){
     var hs=decodeURIComponent(location.hash.slice(1)), p=hs&&parseCode(hs);
     if(p && store.get(KEY_URL)!==p.url){ store.set(KEY_URL,p.url); store.set(KEY_CODE,showCode(p)); store.del(KEY_DATA); store.del(KEY_SYNC); }
